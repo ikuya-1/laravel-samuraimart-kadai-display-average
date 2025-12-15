@@ -86,7 +86,24 @@
        <div class="offset-1 col-11">
            <hr class="w-100">
            <h3 class="float-left">カスタマーレビュー</h3>
+           {{-- ★ 平均評価 --}}
+            @if($reviews->count() > 0)
+                    <p class="review-score-color mb-3">
+                        @for ($i = 1; $i <= 5; $i++)
+                            @if ($i <= floor($averageScore))
+                            ★
+                            @elseif ($i - 0.5 <= $averageScore)
+                                ☆
+                            @else
+                                ☆
+                            @endif
+                        @endfor
+                        <span class="ml-2">{{ number_format($averageScore, 1) }}</span>
+                    </p>
+                @endif
        </div>
+       
+       
 
        <div class="offset-1 col-10">
            <div class="row">
